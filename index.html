@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI E-Commerce Operations Agent - System Flow Diagram</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Urbanist:wght@300;500;700;900&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Urbanist', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: #fff;
+            min-height: 100vh;
+            padding: 40px 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1800px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -2px;
+            animation: fadeInDown 1s ease-out;
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #a8a8ff;
+            margin-bottom: 60px;
+            font-weight: 300;
+            animation: fadeInUp 1s ease-out 0.2s backwards;
+        }
+        
+        .diagram-wrapper {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 30px;
+            padding: 60px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+            animation: fadeIn 1s ease-out 0.4s backwards;
+        }
+        
+        .central-system {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px 60px;
+            border-radius: 25px;
+            text-align: center;
+            margin: 0 auto 80px;
+            max-width: 600px;
+            box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+            position: relative;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        .central-system h2 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            margin-bottom: 15px;
+            font-family: 'Space Mono', monospace;
+        }
+        
+        .central-system p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+        
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+        
+        .agent-card {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+            padding: 35px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            animation: slideInUp 0.8s ease-out backwards;
+        }
+        
+        .agent-card:nth-child(1) { animation-delay: 0.5s; }
+        .agent-card:nth-child(2) { animation-delay: 0.6s; }
+        .agent-card:nth-child(3) { animation-delay: 0.7s; }
+        .agent-card:nth-child(4) { animation-delay: 0.8s; }
+        
+        .agent-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: rgba(102, 126, 234, 0.6);
+            box-shadow: 0 25px 70px rgba(102, 126, 234, 0.3);
+        }
+        
+        .agent-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .agent-card:hover::before {
+            opacity: 1;
+        }
+        
+        .agent-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+        
+        .agent-icon {
+            font-size: 3rem;
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 15px;
+            flex-shrink: 0;
+        }
+        
+        .agent-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            font-family: 'Space Mono', monospace;
+        }
+        
+        .agent-description {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+        }
+        
+        .flow-section {
+            margin-top: 20px;
+        }
+        
+        .flow-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #a8a8ff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .flow-step {
+            background: rgba(102, 126, 234, 0.1);
+            padding: 15px 20px;
+            border-radius: 12px;
+            margin-bottom: 12px;
+            border-left: 4px solid #667eea;
+            position: relative;
+            transition: all 0.3s;
+        }
+        
+        .flow-step:hover {
+            background: rgba(102, 126, 234, 0.2);
+            transform: translateX(5px);
+        }
+        
+        .flow-step::before {
+            content: '→';
+            position: absolute;
+            left: -15px;
+            color: #667eea;
+            font-weight: bold;
+        }
+        
+        .flow-step strong {
+            color: #fff;
+            font-weight: 600;
+        }
+        
+        .connections-section {
+            margin-top: 80px;
+            padding: 50px;
+            background: rgba(102, 126, 234, 0.1);
+            border-radius: 25px;
+            border: 2px dashed rgba(102, 126, 234, 0.3);
+        }
+        
+        .connections-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 40px;
+            font-family: 'Space Mono', monospace;
+        }
+        
+        .connection-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+        
+        .connection-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+            transform: translateX(10px);
+        }
+        
+        .connection-icon {
+            font-size: 2rem;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .connection-text {
+            flex: 1;
+        }
+        
+        .connection-text h4 {
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+        
+        .connection-text p {
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+        
+        .tech-stack {
+            margin-top: 60px;
+            text-align: center;
+        }
+        
+        .tech-stack h3 {
+            font-size: 2rem;
+            font-weight: 900;
+            margin-bottom: 30px;
+            font-family: 'Space Mono', monospace;
+        }
+        
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+        }
+        
+        .tech-tag {
+            padding: 12px 24px;
+            background: rgba(102, 126, 234, 0.2);
+            border-radius: 25px;
+            font-weight: 600;
+            border: 1px solid rgba(102, 126, 234, 0.4);
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+        
+        .tech-tag:hover {
+            background: rgba(102, 126, 234, 0.4);
+            transform: translateY(-3px);
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 20px 60px rgba(102, 126, 234, 0.4);
+            }
+            50% {
+                box-shadow: 0 25px 80px rgba(102, 126, 234, 0.6);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .agents-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .diagram-wrapper {
+                padding: 30px 20px;
+            }
+            
+            .central-system {
+                padding: 30px;
+            }
+            
+            .central-system h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>AI E-COMMERCE OPERATIONS AGENT</h1>
+        <p class="subtitle">Automated System Flow & Agent Architecture</p>
+        
+        <div class="diagram-wrapper">
+            <!-- Central System -->
+            <div class="central-system">
+                <h2>🎯 CENTRAL DASHBOARD</h2>
+                <p>Unified Control Center for All AI Agents</p>
+            </div>
+            
+            <!-- Agent Cards -->
+            <div class="agents-grid">
+                <!-- Inventory Management Agent -->
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-icon">📦</div>
+                        <div class="agent-title">Inventory Agent</div>
+                    </div>
+                    <p class="agent-description">
+                        Monitors stock levels in real-time and automatically manages supplier communications for reordering.
+                    </p>
+                    
+                    <div class="flow-section">
+                        <div class="flow-title">🔄 Workflow</div>
+                        <div class="flow-step">
+                            <strong>Monitor:</strong> Tracks inventory levels from e-commerce platform or demo system
+                        </div>
+                        <div class="flow-step">
+                            <strong>Analyze:</strong> Predicts stock requirements using sales patterns and predictive analytics
+                        </div>
+                        <div class="flow-step">
+                            <strong>Alert:</strong> Sends low-stock notifications to dashboard when thresholds are reached
+                        </div>
+                        <div class="flow-step">
+                            <strong>Generate:</strong> Creates automated supplier reorder emails with product details and quantities
+                        </div>
+                        <div class="flow-step">
+                            <strong>Approve:</strong> Awaits human approval before sending emails to suppliers
+                        </div>
+                        <div class="flow-step">
+                            <strong>Execute:</strong> Sends approved orders and logs all transactions in the system
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Marketing Agent -->
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-icon">📊</div>
+                        <div class="agent-title">Marketing Agent</div>
+                    </div>
+                    <p class="agent-description">
+                        Analyzes product performance and creates targeted marketing campaigns to boost underperforming items.
+                    </p>
+                    
+                    <div class="flow-section">
+                        <div class="flow-title">🔄 Workflow</div>
+                        <div class="flow-step">
+                            <strong>Analyze:</strong> Reviews sales data to identify underperforming products
+                        </div>
+                        <div class="flow-step">
+                            <strong>Strategize:</strong> AI generates promotional campaign ideas and marketing strategies
+                        </div>
+                        <div class="flow-step">
+                            <strong>Create:</strong> Produces social media content (posts, captions, basic graphics)
+                        </div>
+                        <div class="flow-step">
+                            <strong>Recommend:</strong> Suggests product bundles based on purchase patterns
+                        </div>
+                        <div class="flow-step">
+                            <strong>Review:</strong> Presents campaigns to user through dashboard for approval
+                        </div>
+                        <div class="flow-step">
+                            <strong>Publish:</strong> Schedules approved content across marketing platforms
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Logistics Agent -->
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-icon">🚚</div>
+                        <div class="agent-title">Logistics Agent</div>
+                    </div>
+                    <p class="agent-description">
+                        Coordinates with delivery services to optimize shipping and automate order fulfillment processes.
+                    </p>
+                    
+                    <div class="flow-section">
+                        <div class="flow-title">🔄 Workflow</div>
+                        <div class="flow-step">
+                            <strong>Detect:</strong> Monitors new orders from e-commerce platform in real-time
+                        </div>
+                        <div class="flow-step">
+                            <strong>Select:</strong> Intelligently chooses carrier based on cost, speed, and reliability
+                        </div>
+                        <div class="flow-step">
+                            <strong>Generate:</strong> Creates shipping labels and delivery documentation automatically
+                        </div>
+                        <div class="flow-step">
+                            <strong>Communicate:</strong> Sends order details to selected delivery agency APIs
+                        </div>
+                        <div class="flow-step">
+                            <strong>Track:</strong> Monitors shipment status and updates order tracking in system
+                        </div>
+                        <div class="flow-step">
+                            <strong>Notify:</strong> Sends automated notifications to customers with tracking information
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dashboard Control -->
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-icon">⚙️</div>
+                        <div class="agent-title">Dashboard Control</div>
+                    </div>
+                    <p class="agent-description">
+                        Central hub for monitoring all agents, reviewing activities, and maintaining manual control over automation.
+                    </p>
+                    
+                    <div class="flow-section">
+                        <div class="flow-title">🔄 Workflow</div>
+                        <div class="flow-step">
+                            <strong>Display:</strong> Shows real-time metrics from all agents in unified interface
+                        </div>
+                        <div class="flow-step">
+                            <strong>Alert:</strong> Presents pending actions requiring user approval
+                        </div>
+                        <div class="flow-step">
+                            <strong>Control:</strong> Allows manual override of any automated agent decision
+                        </div>
+                        <div class="flow-step">
+                            <strong>Log:</strong> Maintains comprehensive audit trail of all system activities
+                        </div>
+                        <div class="flow-step">
+                            <strong>Configure:</strong> Enables users to set thresholds, preferences, and automation rules
+                        </div>
+                        <div class="flow-step">
+                            <strong>Report:</strong> Generates analytics and performance reports for business insights
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- System Connections -->
+            <div class="connections-section">
+                <h3 class="connections-title">🔗 System Integrations & Data Flow</h3>
+                
+                <div class="connection-item">
+                    <div class="connection-icon">🛒</div>
+                    <div class="connection-text">
+                        <h4>E-Commerce Platform Integration</h4>
+                        <p>Connects to Shopify API (or custom demo system) to retrieve real-time product data, inventory levels, sales history, and order information. Bidirectional sync ensures data consistency.</p>
+                    </div>
+                </div>
+                
+                <div class="connection-item">
+                    <div class="connection-icon">📧</div>
+                    <div class="connection-text">
+                        <h4>Email Communication System</h4>
+                        <p>Integrates with email services (SendGrid/Mailgun) for automated supplier communications and customer notifications. AI generates contextual, professional messages.</p>
+                    </div>
+                </div>
+                
+                <div class="connection-item">
+                    <div class="connection-icon">🤖</div>
+                    <div class="connection-text">
+                        <h4>AI/LLM Integration</h4>
+                        <p>Leverages OpenAI or Claude APIs for natural language processing, decision-making, and content generation. LangChain orchestrates complex agent workflows and tool usage.</p>
+                    </div>
+                </div>
+                
+                <div class="connection-item">
+                    <div class="connection-icon">📦</div>
+                    <div class="connection-text">
+                        <h4>Shipping Carrier APIs</h4>
+                        <p>Connects to delivery services (ShipStation, EasyPost) for real-time rate comparison, label generation, and shipment tracking. Automates the entire fulfillment process.</p>
+                    </div>
+                </div>
+                
+                <div class="connection-item">
+                    <div class="connection-icon">📱</div>
+                    <div class="connection-text">
+                        <h4>Social Media Platforms</h4>
+                        <p>Integrates with Meta, Twitter, and other social media APIs to automatically publish marketing content, schedule posts, and track engagement metrics.</p>
+                    </div>
+                </div>
+                
+                <div class="connection-item">
+                    <div class="connection-icon">💾</div>
+                    <div class="connection-text">
+                        <h4>Database Management</h4>
+                        <p>PostgreSQL/MongoDB stores all system data including agent logs, user preferences, inventory history, order records, and analytics. Ensures data persistence and enables reporting.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tech Stack -->
+            <div class="tech-stack">
+                <h3>⚡ Technology Stack</h3>
+                <div class="tech-tags">
+                    <div class="tech-tag">React.js</div>
+                    <div class="tech-tag">Node.js + Express</div>
+                    <div class="tech-tag">PostgreSQL / MongoDB</div>
+                    <div class="tech-tag">OpenAI / Claude API</div>
+                    <div class="tech-tag">LangChain</div>
+                    <div class="tech-tag">Shopify API</div>
+                    <div class="tech-tag">SendGrid</div>
+                    <div class="tech-tag">ShipStation</div>
+                    <div class="tech-tag">Meta API</div>
+                    <div class="tech-tag">Redis Cache</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
